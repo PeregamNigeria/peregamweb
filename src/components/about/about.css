@@ -1,0 +1,39 @@
+.about-page { --about-header-height: 64px; }
+.about-page section[id], .about-page article[id] { scroll-margin-top: 148px; }
+.about-page .about-space { padding-block: 64px; }
+.about-page .about-band { background: var(--about-blue-band); color: var(--on-navy); }
+.about-page .about-purple-band { background: var(--about-purple-band); color: var(--on-navy); }
+.about-page .about-closing { background: var(--about-closing-band); color: var(--on-navy); }
+.about-page .about-tint { background: var(--about-blue-tint); }
+.about-page .about-gold-tint { background: var(--about-gold-tint); }
+.about-page .about-nav { position: sticky; top: var(--about-header-height); z-index: 40; background: var(--background); border-bottom: 1px solid var(--border); }
+.about-page .about-nav a { flex-shrink: 0; min-height: 44px; border-radius: 999px; }
+.about-page .about-nav a[aria-current="location"] { background: var(--about-blue); color: var(--on-navy); }
+.about-page .about-card { position: relative; overflow: hidden; background: var(--background); border: 1px solid var(--border); border-top: 3px solid var(--about-blue); border-radius: 8px; padding: 24px; transition: transform .3s, box-shadow .3s; }
+.about-page .about-card[data-tone="purple"] { border-top-color: var(--violet); }
+.about-page .about-card[data-tone="gold"] { border-top-color: var(--amber); }
+.about-page .about-card[data-tone="ink"] { border-top-color: var(--ink); }
+.about-page .about-card:hover { transform: translateY(-4px); box-shadow: var(--about-card-shadow); }
+.about-page .about-chip { display: inline-grid; place-items: center; width: 48px; height: 48px; flex-shrink: 0; border-radius: 12px; background: var(--about-blue); color: var(--on-navy); transition: transform .3s; }
+.about-page .about-chip[data-tone="purple"] { background: var(--violet); }
+.about-page .about-chip[data-tone="gold"] { background: var(--amber); color: var(--ink); }
+.about-page .about-chip[data-tone="ink"] { background: var(--ink); color: var(--amber); }
+.about-page .about-card:hover .about-chip { transform: scale(1.05); }
+.about-page .about-credential .about-chip { width: 44px; height: 44px; background: var(--about-gold-tint); color: var(--gold-text); }
+.about-page .about-credentials { box-shadow: var(--about-card-shadow); }
+.about-page .about-number { position: absolute; right: 12px; top: 0; font-size: 88px; line-height: 1; font-weight: 800; color: var(--primary); opacity: .065; pointer-events: none; }
+.about-page .about-gold-bar { width: 48px; height: 3px; background: var(--amber); margin-top: 20px; }
+.about-page .about-heading { font-size: 32px; font-weight: 600; line-height: 1.15; }
+.about-page .about-vision { position: relative; isolation: isolate; overflow: hidden; padding: 32px; border-radius: 8px; }
+.about-page .about-vision > div, .about-page .about-vision > p { position: relative; }
+.about-page .about-initials { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 18px; background: var(--about-blue-band); color: var(--on-navy); font-size: 26px; font-weight: 700; flex-shrink: 0; }
+.about-page .about-initials[data-group="Senior Management"] { background: var(--about-purple-band); }
+.about-page .about-initials[data-group="Administrative and Sales"] { background: var(--ink-soft); color: var(--amber); width: 56px; height: 56px; font-size: 20px; }
+.about-page .about-primary { background: var(--about-blue); color: var(--on-navy); }
+.about-page .about-primary:hover { background: var(--about-blue-dark); }
+.about-page .about-details { color: var(--about-blue); }
+.about-page .about-reveal { opacity: 1; }
+.about-page[data-motion="ready"] .about-reveal:not([data-visible="true"]) { opacity: 0; transform: translateY(16px); }
+.about-page .about-reveal { transition: opacity .65s, transform .65s; }
+@media (min-width:768px) { .about-page .about-space { padding-block: 88px; } .about-page .about-heading { font-size: 40px; } }
+@media (prefers-reduced-motion:reduce) { .about-page .about-card:hover, .about-page .about-card:hover .about-chip { transform: none; } .about-page[data-motion="ready"] .about-reveal { opacity: 1; transform: none; } }

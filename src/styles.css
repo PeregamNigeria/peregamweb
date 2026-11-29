@@ -1,0 +1,206 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 1px);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 2px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-logo-cyan: var(--logo-cyan);
+  --color-gold-text: var(--gold-text);
+  --color-violet: var(--violet);
+  --color-logo-surface: var(--logo-surface);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-ivory: var(--ivory);
+  --color-amber: var(--amber);
+  --color-amber-foreground: var(--amber-foreground);
+  --color-leaf: var(--leaf);
+  --color-leaf-foreground: var(--leaf-foreground);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
+  --color-on-navy: var(--on-navy);
+  --color-on-navy-muted: var(--on-navy-muted);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --primary-hover: #33699A;
+  --logo-surface: #F7F7F7;
+  --logo-cyan: #27B8EA;
+  --gold-text: #8F5C12;
+  --violet: #5B47A3;
+  --radius: 0.125rem;
+  /* Peregam: coordinated blue, charcoal, white, gold and violet semantic palette. */
+  --background: oklch(1 0 0);
+  --ivory: #F7F9FB;
+  --foreground: #11161D;
+  --card: oklch(1 0 0);
+  --card-foreground: #11161D;
+  --popover: oklch(1 0 0);
+  --popover-foreground: #11161D;
+  --primary: #3D7BAF; /* Slightly deepened from #3E7CB1 for AA white text contrast. */
+  --primary-foreground: oklch(1 0 0);
+  --ink: #11161D; /* charcoal */
+  --ink-soft: #2A3340; /* slate */
+  --on-navy: oklch(0.97 0.004 250);
+  --on-navy-muted: oklch(0.8 0.012 250);
+  --whatsapp: var(--primary);
+  --whatsapp-foreground: var(--primary-foreground);
+  --secondary: #EFF3F7;
+  --secondary-foreground: #11161D;
+  --muted: #EFF3F7;
+  --muted-foreground: #5A6675;
+  --accent: oklch(0.955 0.012 248);
+  --accent-foreground: #11161D;
+  --amber: #FEB95F;
+  --amber-foreground: #11161D;
+  --leaf: var(--primary);
+  --leaf-foreground: oklch(1 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --border: #DCE3EA;
+  --input: #9AA5B1;
+  --ring: #3E7CB1;
+  --chart-1: #3E7CB1;
+  --chart-2: var(--primary);
+  --chart-3: #FEB95F;
+  --chart-4: #5B47A3;
+  --chart-5: #8FB8DA;
+  --sidebar: #F7F9FB;
+  --sidebar-foreground: #11161D;
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #DCEAF5;
+  --sidebar-accent-foreground: #11161D;
+  --sidebar-border: #DCE3EA;
+  --sidebar-ring: #3E7CB1;
+  --home-shadow: 0 16px 48px -18px color-mix(in oklab, var(--ink) 28%, transparent);
+  --home-mobile-overlay: linear-gradient(90deg, color-mix(in oklab, var(--ink) 94%, transparent), color-mix(in oklab, var(--ink) 82%, transparent));
+  --home-hero-overlay: linear-gradient(90deg, color-mix(in oklab, var(--ink) 92%, transparent) 0%, color-mix(in oklab, var(--ink) 80%, transparent) 57%, color-mix(in oklab, var(--ink) 16%, transparent) 100%);
+  --home-bottom-overlay: linear-gradient(0deg, var(--ink) 0%, color-mix(in oklab, var(--ink) 88%, transparent) 38%, transparent 85%);
+  --home-closing: linear-gradient(115deg, color-mix(in oklab, var(--primary) 58%, var(--ink)), color-mix(in oklab, var(--primary) 28%, var(--ink)));
+  --home-service-surface: color-mix(in oklab, var(--ink) 92%, var(--primary));
+  --about-blue: color-mix(in oklab, var(--primary) 85%, var(--ink));
+  --about-blue-dark: color-mix(in oklab, var(--primary) 46%, var(--ink));
+  --about-blue-tint: color-mix(in oklab, var(--primary) 7%, var(--background));
+  --about-purple-dark: color-mix(in oklab, var(--violet) 72%, var(--ink));
+  --about-gold-tint: color-mix(in oklab, var(--amber) 16%, var(--background));
+  --about-blue-band: linear-gradient(115deg, var(--about-blue-dark), var(--about-blue));
+  --about-purple-band: linear-gradient(115deg, var(--violet), var(--about-purple-dark));
+  --about-closing-band: linear-gradient(115deg, var(--about-blue), var(--about-blue-dark));
+  --about-card-shadow: 0 18px 38px -22px color-mix(in oklab, var(--primary) 40%, transparent);
+  --shadow-soft: 0 20px 40px -24px color-mix(in oklab, var(--ink) 35%, transparent);
+  --overlay-hero: linear-gradient(90deg, color-mix(in oklab, var(--ink) 80%, transparent) 0%, color-mix(in oklab, var(--ink) 40%, transparent) 55%, transparent 100%);
+  --overlay-card: linear-gradient(180deg, transparent 40%, color-mix(in oklab, var(--ink) 82%, transparent) 100%);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4 {
+    letter-spacing: 0;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+@utility eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+@utility display {
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: 0;
+}
+@utility container-wide {
+  width: 100%;
+  max-width: 88rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 768px) {
+    padding-inline: 2.5rem;
+  }
+}
+@utility bg-hero-overlay {
+  background-image: var(--overlay-hero);
+}
+@utility bg-card-overlay {
+  background-image: var(--overlay-card);
+}
+@utility shadow-soft {
+  box-shadow: var(--shadow-soft);
+}
+@utility img-zoom {
+  transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  .group:hover & {
+    transform: scale(1.04);
+  }
+}
+@utility fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-reveal { animation: fade-up linear both; animation-timeline: view(); animation-range: entry 0% entry 25%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

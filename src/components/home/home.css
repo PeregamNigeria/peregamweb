@@ -1,0 +1,195 @@
+.home-page .home-space {
+  padding-block: 64px;
+}
+.home-page .home-hero {
+  min-height: 75svh;
+}
+.home-page .home-hero-content {
+  min-height: 75svh;
+  padding-block: 64px 100px;
+}
+.home-page .home-motto {
+  font-size: 48px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.home-page .home-hero-shade {
+  background: var(--home-hero-overlay);
+}
+.home-page .home-bottom-shade {
+  background: var(--home-bottom-overlay);
+}
+.home-page .home-glance {
+  box-shadow: var(--home-shadow);
+}
+.home-page .home-tau-logo {
+  filter: drop-shadow(0 0 0.4px var(--ink)) drop-shadow(0 0 0.4px var(--ink));
+  opacity: 1;
+}
+.home-page .home-featured-row {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 8px;
+}
+.home-page .home-featured-card {
+  flex: 0 0 77%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  .home-page .home-featured-row { flex-wrap: wrap; justify-content: center; overflow: visible; }
+  .home-page .home-featured-card { flex-basis: calc((100% - 20px) / 2); }
+}
+@media (min-width: 1280px) {
+  .home-page .home-featured-card { flex-basis: calc((100% - 60px) / 4); }
+}
+.home-page .home-closing {
+  background: var(--home-closing);
+}
+.home-page .home-service {
+  background: var(--home-service-surface);
+  transition:
+    transform 0.3s,
+    border-color 0.3s;
+}
+.home-page .home-service:hover {
+  transform: translateY(-4px);
+  border-color: var(--primary);
+}
+.home-page .home-panel img {
+  transition: transform 600ms;
+}
+.home-page .home-panel:hover img {
+  transform: scale(1.04);
+}
+.home-page .home-panel:hover .panel-arrow {
+  transform: translateX(4px);
+}
+.home-page .panel-arrow {
+  transition: transform 600ms;
+}
+.home-page .home-underline path {
+  stroke-dasharray: 1100;
+  stroke-dashoffset: 1100;
+  animation: home-draw 1.3s 0.65s ease forwards;
+}
+.home-page .home-enter {
+  animation: home-enter 0.8s both;
+}
+.home-page .home-enter:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.home-page .home-enter:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.home-page .home-enter:nth-child(4) {
+  animation-delay: 0.36s;
+}
+.home-page [data-reveal] {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s,
+    transform 0.65s;
+}
+.home-page [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+@keyframes home-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes home-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@media (min-width: 768px) {
+  .home-page .home-space {
+    padding-block: 96px;
+  }
+  .home-page .home-motto {
+    font-size: 64px;
+  }
+  .home-page .home-hero,
+  .home-page .home-hero-content {
+    min-height: 87svh;
+  }
+  .home-page .home-hero-content {
+    padding-block: 80px 110px;
+  }
+}
+@media (min-width: 1280px) {
+  .home-page .home-motto {
+    font-size: 80px;
+  }
+}
+@media (min-width: 1536px) {
+  .home-page .home-motto {
+    font-size: 96px;
+  }
+}
+@media (max-width: 767px) {
+  .home-page .home-motto {
+    font-size: 40px;
+  }
+}
+@media (max-width: 359px) {
+  .home-page .home-motto {
+    font-size: 36px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-page [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .home-page .home-service:hover,
+  .home-page .home-panel:hover img,
+  .home-page .home-panel:hover .panel-arrow {
+    transform: none;
+  }
+  .home-page .home-underline path {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 399px) {
+  .home-page .home-motto {
+    font-size: 36px;
+  }
+  .home-page .home-hero-content {
+    padding-block: 48px 76px;
+  }
+}
+@media (max-width: 767px) {
+  .home-page h2 {
+    font-size: 30px;
+  }
+  .home-page .home-motto {
+    font-size: 40px;
+  }
+  .home-page .home-hero-shade {
+    background: var(--home-mobile-overlay);
+  }
+  .home-page .home-hero-content {
+    padding-block: 48px 76px;
+  }
+}
+@media (max-width: 374px) {
+  .home-page .home-motto {
+    font-size: 36px;
+  }
+}
+
+@media(max-width:767px){.home-page article>div>span.text-5xl,.home-page article>div>span.text-4xl{font-size:30px}}

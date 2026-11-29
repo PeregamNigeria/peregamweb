@@ -1,0 +1,14 @@
+import { describe, expect, it } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { availableCategories, publishedBasket, DEFAULT_SETTINGS, normalizeSettings, type Category, type ProductWithCats, type Showroom } from '@/lib/data';
+import { organizationSchema, showroomSchemas } from '@/lib/structured-data';
+import { COMPANY_DEFAULTS } from '@/lib/company-content';
+describe('Revision rules',()=>{
+ it('removes unpublished products from saved baskets without changing valid quantities',()=>{expect(publishedBasket([{productId:'old',quantity:2},{productId:'current',quantity:7}],['current'])).toEqual([{productId:'current',quantity:7}]);});
+ it('shows only categories connected to published catalogue items',()=>{expect(availableCategories([{id:'stone'},{id:'wood'}] as Category[],[{category_ids:['stone']}] as ProductWithCats[]).map(c=>c.id)).toEqual(['stone']);});
+ it('preserves RC 1229237 and incorporation year 2014',()=>{const c=normalizeSettings({}).company;expect(c.registration_number).toBe('1229237');expect(c.incorporation_year).toBe('2014');});
+ it('keeps TOPREC registration scoped to town planning',()=>{expect(COMPANY_DEFAULTS.top_rec_sentence).toBe('Peregam is registered by the Town Planners Registration Council of Nigeria (TOPREC) to render services as a consultancy firm.');});
+ it('uses configured production URL and all three customer service numbers',()=>{const org=organizationSchema({...DEFAULT_SETTINGS,company:{...COMPANY_DEFAULTS,production_url:'https://example.org'}});expect(org.url).toBe('https://example.org');expect(org.contactPoint.map(c=>c.telephone)).toEqual(['+234 803 782 8351','+234 816 044 5113']);expect(org.contactPoint[1]?.email).toBe('info@peregam.com');});
+ it('excludes coming-soon Abuja and translates stored showroom hours',()=>{const rooms=[{id:'lagos',status:'open',address:'Plot 14, Adeola Odeku Street',city:'Lagos',area:'Victoria Island',hours:'Monday–Friday: 9:00 AM–6:00 PM\nSaturday: 10:00 AM–4:00 PM'},{id:'abuja',status:'coming_soon',address:'Coming soon',city:'Abuja'}] as Showroom[];const schemas=showroomSchemas(DEFAULT_SETTINGS,rooms);expect(schemas).toHaveLength(1);expect(schemas[0]?.openingHours).toEqual(['Mo-Fr 09:00-18:00','Sa 10:00-16:00']);});
+ it('seeds exactly the five approved quote-only review-needed collections',()=>{const sql=readFileSync('scripts/revision-content.sql','utf8');const lines=sql.split('\n').filter(l=>l.startsWith('INSERT INTO public.products'));expect(lines).toHaveLength(5);for(const slug of ['litium-wall','madison','brooklyn','belgian-blue','cosmopolita']) expect(lines.filter(l=>l.includes(`'${slug}'`))).toHaveLength(1);for(const line of lines){expect(line).toContain("'request_quote',NULL,'{m²,boxes}'");expect(line).toContain("'{}',true)");}expect(lines.filter(l=>l.includes("'75 x 150 cm'"))).toHaveLength(1);});
+});
