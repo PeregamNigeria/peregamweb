@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1791748973398,
+      "tag": "0000_tauperegam_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1791764913176,
+      "tag": "0001_dealers_showrooms",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792299398493,
+      "tag": "0002_projects_and_collection_review",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792379715185,
+      "tag": "0003_editable_collection_groups_and_team_visibility",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1792379732990,
+      "tag": "0004_enforce_individual_team_publication",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795935700036,
+      "tag": "0005_tighten_showroom_and_image_read_rules",
+      "breakpoints": true
+    }
+  ]
+}
